@@ -1,0 +1,75 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Game</title>
+<style>
+body{margin:0;background:#222;color:white;text-align:center;font-family:Arial}
+canvas{width:100%;background:green;touch-action:none}
+button{font-size:30px;padding:15px;margin:5px}
+</style>
+</head>
+<body>
+<h2>🚗 OPEN WORLD CAR GAME</h2>
+<canvas id="game" width="700" height="450"></canvas>
+<div>
+<button id="left">⬅️</button>
+<button id="up">⬆️</button>
+<button id="down">⬇️</button>
+<button id="right">➡️</button>
+</div>
+<script>
+const c=document.getElementById("game");
+const ctx=c.getContext("2d");
+let car={x:350,y:225,a:0,s:0};
+let keys={up:false,down:false,left:false,right:false};
+
+for(let k in keys){
+let b=document.getElementById(k);
+b.addEventListener("pointerdown",e=>{e.preventDefault();keys[k]=true});
+b.addEventListener("pointerup",()=>keys[k]=false);
+b.addEventListener("pointerleave",()=>keys[k]=false);
+b.addEventListener("pointercancel",()=>keys[k]=false);
+}
+
+function draw(){
+ctx.fillStyle="#4caa50";
+ctx.fillRect(0,0,700,450);
+ctx.fillStyle="#555";
+ctx.fillRect(0,170,700,110);
+ctx.fillRect(280,0,120,450);
+
+car.s*=0.96;
+if(keys.up)car.s+=0.15;
+if(keys.down)car.s-=0.15;
+if(keys.left)car.a-=0.06;
+if(keys.right)car.a+=0.06;
+car.s=Math.max(-4,Math.min(4,car.s));
+car.x+=Math.sin(car.a)*car.s;
+car.y-=Math.cos(car.a)*car.s;
+car.x=Math.max(15,Math.min(685,car.x));
+car.y=Math.max(15,Math.min(435,car.y));
+
+ctx.save();
+ctx.translate(car.x,car.y);
+ctx.rotate(car.a);
+ctx.fillStyle="red";
+ctx.fillRect(-12,-20,24,40);
+ctx.fillStyle="lightblue";
+ctx.fillRect(-8,-13,16,10);
+ctx.restore();
+
+ctx.fillStyle="white";
+ctx.font="22px Arial";
+ctx.fillText("CAR GAME",10,30);
+ctx.fillText("SPEED: "+Math.round(Math.abs(car.s)*20),10,60);
+requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
+
+

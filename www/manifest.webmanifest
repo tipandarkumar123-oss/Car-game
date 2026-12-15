@@ -1,0 +1,9 @@
+{
+  "name": "Tipendra Car Game",
+  "short_name": "Car Game",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#222222",
+  "theme_color": "#222222"
+}
